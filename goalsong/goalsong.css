@@ -1,0 +1,380 @@
+/* ==========================================================================
+   Goal Song Clipper — module styles
+
+   Everything is scoped under .goalsong and driven by PoncePuck's CSS tokens
+   (--bg, --card, --accent …). The --gs-* aliases below read those tokens when
+   present (so the module follows the site theme, including light mode) and
+   fall back to the exact same dark values when the folder runs on its own.
+   ========================================================================== */
+
+.goalsong {
+  --gs-bg:       var(--bg,       #03060d);
+  --gs-card:     var(--card,     #0b101f);
+  --gs-card-2:   var(--card-2,   #0f1828);
+  --gs-line:     var(--line,     #1b2741);
+  --gs-line-2:   var(--line-2,   #2a385c);
+  --gs-text:     var(--text,     #eaf0ff);
+  --gs-muted:    var(--muted,    #a9b3c7);
+  --gs-accent:   var(--accent,   #3ba9ff);
+  --gs-accent-2: var(--accent-2, #89d0ff);
+  --gs-good:     var(--good,     #30d158);
+  --gs-bad:      var(--bad,      #ff5f57);
+  --gs-gold:     var(--gold,     #ffd166);
+  --gs-danger:   var(--danger,   #ff4d4f);
+  --gs-radius:   var(--radius,   16px);
+
+  max-width: 880px;
+  margin: 20px auto 0;
+  color: var(--gs-text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---- Standalone-only page shell (replaced once integrated) ---------------- */
+body.gs-standalone {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text, #eaf0ff);
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 800px at 10% 10%, #14223c, transparent 60%) fixed,
+    conic-gradient(from 230deg at 70% 20%, #0c1830, #0b1220 25%, #0b1220 75%, #0c1830) fixed,
+    var(--bg, #03060d);
+}
+body.gs-standalone .gs-sa-main { max-width: 1600px; margin: 0 auto; padding: 32px 8px 40px; }
+
+/* ---- Card --------------------------------------------------------------- */
+.goalsong .gs-card {
+  background: color-mix(in oklab, var(--gs-card) 92%, #0e1830);
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius);
+  padding: 24px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+
+.goalsong .gs-head { margin-bottom: 20px; }
+.goalsong .gs-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  /* Token-based so it stays readable in both dark and light themes:
+     near-white → light-blue on dark, navy → blue on white. */
+  color: var(--gs-text);
+  background: linear-gradient(180deg, var(--gs-text), color-mix(in oklab, var(--gs-text) 62%, var(--gs-accent)) 78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.goalsong .gs-sub { margin: 6px 0 0; color: var(--gs-muted); font-size: 14.5px; line-height: 1.5; }
+
+/* ---- Inputs & buttons --------------------------------------------------- */
+.goalsong .gs-input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.goalsong .gs-input {
+  flex: 1 1 260px;
+  min-width: 0;
+  appearance: none;
+  background: color-mix(in oklab, var(--gs-bg) 60%, transparent);
+  border: 1px solid var(--gs-line-2);
+  border-radius: 12px;
+  color: var(--gs-text);
+  font: inherit;
+  font-size: 15px;
+  padding: 11px 14px;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.goalsong .gs-input::placeholder { color: color-mix(in oklab, var(--gs-muted) 80%, transparent); }
+.goalsong .gs-input:focus {
+  outline: none;
+  border-color: var(--gs-accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--gs-accent) 30%, transparent);
+  background: color-mix(in oklab, var(--gs-bg) 85%, transparent);
+}
+
+.goalsong .gs-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 16px; border-radius: 12px; font-weight: 600; font-size: 14px;
+  border: 1px solid rgba(255, 227, 143, .28);
+  background: color-mix(in oklab, var(--gs-bg) 85%, transparent); color: var(--gs-text);
+  cursor: pointer; white-space: nowrap;
+  transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease, background .12s ease;
+}
+.goalsong .gs-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 227, 143, .75);
+  background: color-mix(in oklab, var(--gs-card-2) 82%, transparent);
+}
+.goalsong .gs-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--gs-accent) 35%, transparent);
+}
+.goalsong .gs-btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+.goalsong .gs-btn-primary {
+  background: linear-gradient(135deg, var(--gs-accent), var(--gs-accent-2));
+  color: #0b1220; border-color: transparent; font-weight: 700;
+  box-shadow: 0 10px 28px rgba(59, 169, 255, .35);
+}
+.goalsong .gs-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px rgba(59, 169, 255, .45);
+  background: linear-gradient(135deg, var(--gs-accent), var(--gs-accent-2));
+}
+.goalsong .gs-btn-quiet {
+  border-color: var(--gs-line-2);
+  background: transparent;
+  color: var(--gs-muted);
+  font-weight: 600;
+}
+.goalsong .gs-btn-quiet:hover { color: var(--gs-text); background: rgba(255, 255, 255, .04); border-color: var(--gs-line-2); }
+
+/* "Preview full track" — clearly active while the full track is playing,
+   so it reads differently from the selection-play button. */
+.goalsong .gs-btn-full .gs-full-icon { flex: 0 0 auto; }
+/* Play ⇄ pause swap, matching the Play-selection button, driven by the
+   button's .is-playing class. */
+.goalsong .gs-btn-full .gs-full-pause { display: none; }
+.goalsong .gs-btn-full.is-playing .gs-full-play { display: none; }
+.goalsong .gs-btn-full.is-playing .gs-full-pause { display: inline-block; }
+.goalsong .gs-btn-full.is-playing {
+  color: var(--gs-accent-2);
+  border-color: color-mix(in oklab, var(--gs-accent) 55%, transparent);
+  background: color-mix(in oklab, var(--gs-accent) 14%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--gs-accent) 22%, transparent),
+              0 6px 18px color-mix(in oklab, var(--gs-accent) 20%, transparent);
+}
+.goalsong .gs-btn-full.is-playing:hover {
+  color: var(--gs-accent-2);
+  background: color-mix(in oklab, var(--gs-accent) 18%, transparent);
+  border-color: color-mix(in oklab, var(--gs-accent) 65%, transparent);
+}
+
+.goalsong .gs-hint {
+  margin: 10px 0 0; font-size: 12.5px; color: var(--gs-muted);
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* ---- Spinner (in primary buttons) --------------------------------------- */
+.goalsong .gs-spinner {
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid rgba(11, 18, 32, .35); border-top-color: #0b1220;
+  animation: gs-spin .7s linear infinite; display: none;
+}
+.goalsong .is-busy .gs-spinner { display: inline-block; }
+.goalsong .is-busy .gs-load-label,
+.goalsong .is-busy .gs-export-label { opacity: .7; }
+@keyframes gs-spin { to { transform: rotate(360deg); } }
+
+/* ---- Status / error banner ---------------------------------------------- */
+.goalsong .gs-status {
+  margin-top: 16px; padding: 11px 14px; border-radius: 12px; font-size: 14px;
+  border: 1px dashed color-mix(in oklab, var(--gs-accent) 45%, transparent);
+  background: color-mix(in oklab, var(--gs-accent) 10%, transparent);
+  color: var(--gs-text);
+}
+.goalsong .gs-status.is-error {
+  border-style: solid;
+  border-color: color-mix(in oklab, var(--gs-danger) 60%, #000);
+  background: linear-gradient(180deg, rgba(255, 77, 79, .14), rgba(255, 77, 79, .07));
+  color: #ffdede;
+}
+
+/* ---- Editor ------------------------------------------------------------- */
+.goalsong .gs-editor { margin-top: 22px; }
+.goalsong .gs-track {
+  font-weight: 700; font-size: 15px; margin-bottom: 12px; color: var(--gs-text);
+  display: flex; align-items: center; gap: 8px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.goalsong .gs-track::before { content: "♪"; color: var(--gs-accent-2); font-size: 16px; }
+
+/* ---- Waveform ----------------------------------------------------------- */
+.goalsong .gs-wave-wrap {
+  position: relative;
+  height: 150px;
+  border: 1px solid var(--gs-line);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .02), transparent 40%),
+    var(--gs-card-2);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+.goalsong .gs-wave { display: block; width: 100%; height: 100%; }
+
+.goalsong .gs-region {
+  position: absolute; top: 0; bottom: 0;
+  background: color-mix(in oklab, var(--gs-accent) 16%, transparent);
+  border-left: 2px solid var(--gs-accent);
+  border-right: 2px solid var(--gs-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gs-accent) 25%, transparent);
+  cursor: grab;
+}
+.goalsong .gs-region:focus-visible {
+  outline: 2px solid var(--gs-accent-2);
+  outline-offset: -2px;
+}
+.goalsong .gs-region.is-dragging { cursor: grabbing; }
+
+.goalsong .gs-handle {
+  position: absolute; top: 0; bottom: 0; width: 14px;
+  cursor: ew-resize;
+  display: flex; align-items: center; justify-content: center;
+}
+.goalsong .gs-handle::after {
+  content: ""; width: 4px; height: 36px; border-radius: 3px;
+  background: var(--gs-accent);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--gs-accent) 70%, transparent);
+}
+.goalsong .gs-handle-l { left: -8px; }
+.goalsong .gs-handle-r { right: -8px; }
+
+.goalsong .gs-playhead {
+  position: absolute; top: 0; bottom: 0; width: 2px; left: 0;
+  background: var(--gs-gold);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--gs-gold) 80%, transparent);
+  pointer-events: none; opacity: 0; transform: translateX(-1px);
+}
+.goalsong .gs-playhead.is-on { opacity: 1; }
+/* Grabbable knob at the top of the playhead — drag to set the play position. */
+.goalsong .gs-playhead-grip {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 15px; height: 13px; border-radius: 0 0 5px 5px;
+  background: var(--gs-gold); box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+  cursor: ew-resize; pointer-events: auto;
+}
+.goalsong .gs-playhead-grip::after {
+  content: ""; position: absolute; left: 50%; top: 3px; transform: translateX(-50%);
+  width: 3px; height: 5px; border-radius: 2px; background: rgba(11, 18, 32, .55);
+}
+.goalsong .gs-playhead-grip:hover { background: color-mix(in oklab, var(--gs-gold) 80%, #fff); }
+
+/* Live progress marker — moves while the track plays, leaving the gold cue
+   above untouched so you never lose the spot you're pinpointing. */
+.goalsong .gs-progress {
+  position: absolute; top: 0; bottom: 0; width: 2px; left: 0;
+  background: var(--gs-text, #eaf0ff);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--gs-text) 55%, transparent),
+              0 0 0 1px rgba(0, 0, 0, .35);
+  pointer-events: none; opacity: 0; transform: translateX(-1px);
+  transition: opacity .12s ease;
+}
+.goalsong .gs-progress.is-on { opacity: .95; }
+
+/* ---- Keyboard hint ------------------------------------------------------- */
+.goalsong .gs-kbd-hint {
+  margin: 10px 2px 0; font-size: 12px; line-height: 1.5; color: var(--gs-muted);
+}
+.goalsong .gs-kbd-mark { color: var(--gs-gold); font-weight: 700; }
+.goalsong .gs-kbd-hint kbd {
+  font: inherit; font-size: 11px; line-height: 1; display: inline-block;
+  padding: 2px 6px; border-radius: 6px; color: var(--gs-text);
+  border: 1px solid var(--gs-line-2);
+  background: color-mix(in oklab, var(--gs-bg) 60%, transparent);
+  box-shadow: 0 1px 0 var(--gs-line-2);
+}
+
+/* ---- Transport ---------------------------------------------------------- */
+.goalsong .gs-transport {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-top: 14px;
+}
+.goalsong .gs-time {
+  font-variant-numeric: tabular-nums; color: var(--gs-muted); font-size: 13px;
+  margin-left: auto;
+}
+.goalsong .gs-check {
+  display: inline-flex; align-items: center; gap: 7px;
+  color: var(--gs-muted); font-size: 13px; cursor: pointer; user-select: none;
+}
+.goalsong .gs-check input { accent-color: var(--gs-accent); width: 15px; height: 15px; }
+
+/* ---- Precision controls ------------------------------------------------- */
+.goalsong .gs-controls {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--gs-line);
+}
+.goalsong .gs-num {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--gs-muted); font-size: 13px; font-weight: 600;
+}
+.goalsong .gs-num input {
+  width: 76px; appearance: none;
+  background: color-mix(in oklab, var(--gs-bg) 60%, transparent); border: 1px solid var(--gs-line-2);
+  border-radius: 10px; color: var(--gs-text); font: inherit; font-size: 14px;
+  padding: 7px 9px; text-align: right;
+}
+.goalsong .gs-num input:focus {
+  outline: none; border-color: var(--gs-accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--gs-accent) 30%, transparent);
+}
+.goalsong .gs-num em { font-style: normal; color: var(--gs-muted); }
+.goalsong .gs-len-badge {
+  font-weight: 800; font-variant-numeric: tabular-nums;
+  color: #0b1220; background: linear-gradient(135deg, var(--gs-accent), var(--gs-accent-2));
+  padding: 5px 11px; border-radius: 999px; font-size: 13px;
+}
+.goalsong .gs-len-badge.is-over {
+  background: linear-gradient(135deg, var(--gs-bad), #ff8aa0); color: #2a0a10;
+}
+
+/* ---- Export ------------------------------------------------------------- */
+.goalsong .gs-export {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--gs-line);
+}
+.goalsong .gs-opts { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.goalsong .gs-save { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.goalsong .gs-fmt {
+  display: inline-flex; border: 1px solid var(--gs-line-2); border-radius: 10px; overflow: hidden;
+}
+.goalsong .gs-seg {
+  appearance: none; background: transparent; color: var(--gs-muted);
+  border: 0; padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all .15s ease;
+}
+.goalsong .gs-seg + .gs-seg { border-left: 1px solid var(--gs-line-2); }
+.goalsong .gs-seg.is-active {
+  color: #0b1220; background: linear-gradient(135deg, var(--gs-accent), var(--gs-accent-2));
+}
+
+/* ---- Footer: API quota -------------------------------------------------- */
+.gs-foot {
+  max-width: 880px; margin: 14px auto 0; padding: 0 4px;
+  display: flex; justify-content: center;
+}
+.gs-foot .gs-api {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12.5px; color: var(--muted, #a9b3c7);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.gs-foot .gs-api strong { color: var(--text, #eaf0ff); font-weight: 700; }
+.gs-foot .gs-api-rem { font-style: normal; color: var(--muted, #a9b3c7); }
+.gs-foot .gs-api-rem:not(:empty)::before { content: "· "; }
+.gs-foot .gs-api-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto;
+  background: var(--good, #30d158);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--good, #30d158) 70%, transparent);
+}
+/* Quota running low → warm amber; exhausted → red. */
+.gs-foot .gs-api.is-low .gs-api-dot { background: var(--gold, #ffd166); box-shadow: 0 0 8px color-mix(in oklab, var(--gold, #ffd166) 70%, transparent); }
+.gs-foot .gs-api.is-out .gs-api-dot { background: var(--bad, #ff5f57); box-shadow: 0 0 8px color-mix(in oklab, var(--bad, #ff5f57) 70%, transparent); }
+.gs-foot .gs-api.is-out .gs-api-rem { color: var(--bad, #ff5f57); }
+
+/* ---- Responsive --------------------------------------------------------- */
+@media (max-width: 560px) {
+  .goalsong .gs-card { padding: 18px; }
+  .goalsong .gs-input-row { flex-direction: column; }
+  .goalsong .gs-btn-primary { width: 100%; }
+  .goalsong .gs-time { margin-left: 0; width: 100%; }
+  .goalsong .gs-export { flex-direction: column; align-items: stretch; }
+  .goalsong .gs-save { flex-direction: column; align-items: stretch; }
+  .goalsong .gs-export .gs-btn-primary { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goalsong .gs-spinner { animation-duration: 1.6s; }
+  .goalsong .gs-btn, .goalsong .gs-btn:hover { transition: none; transform: none; }
+}
